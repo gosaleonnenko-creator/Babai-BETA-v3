@@ -1,0 +1,9 @@
+{
+  "entity.babayka.babayka": "Бабайка",
+  "block.babayka.exit_door": "Дверь выхода",
+  "item.babayka.exit_door": "Дверь выхода",
+  "subtitle.babayka.ambient": "Глухой гул из темноты",
+  "subtitle.babayka.whisper": "Шёпот за спиной",
+  "subtitle.babayka.rustle": "Скрежет ткани и костей",
+  "subtitle.babayka.chase_scream": "Бабайка кричит"
+}

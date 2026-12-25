@@ -1,0 +1,85 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.25'
+}
+
+// GeckoLib 4 для Minecraft 1.20.1 использует MixinGradle.
+apply plugin: 'org.spongepowered.mixin'
+
+group = 'ru.babayka'
+version = '1.0.0'
+base {
+    archivesName = 'babayka'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods {
+                babayka {
+                    source sourceSets.main
+                }
+            }
+        }
+        client { }
+        server { args '--nogui' }
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', 'babayka', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroupByRegex('software\\.bernie.*')
+            includeGroup('com.eliotlash.mclib')
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    // Официальный GeckoLib Maven-артефакт именно для Forge 1.20.1.
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6')
+    implementation 'com.eliotlash.mclib:mclib:20'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'babayka',
+            'Specification-Vendor': 'BabaykaTeam',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.jar.archiveVersion,
+            'Implementation-Vendor': 'BabaykaTeam'
+        ])
+    }
+}
+
+jar.finalizedBy('reobfJar')
