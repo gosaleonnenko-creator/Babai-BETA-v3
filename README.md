@@ -83,3 +83,9 @@ BabaykaMod/
 ## Аудит кода
 
 См. `AUDIT_REPORT.md`: там перечислены исправления, статические проверки ресурсов и ограничение текущей среды сборки. Полная компиляция и запуск Minecraft должны быть выполнены на машине с JDK 17 и доступом к репозиториям Gradle/Forge/GeckoLib.
+
+## Сборка через GitHub (без установки Java на ПК)
+
+В проект добавлен workflow `.github/workflows/build.yml`. После публикации репозитория на GitHub он автоматически собирает мод на Temurin JDK 17 и Gradle 8.1.1, затем прикрепляет JAR к запуску Actions как artifact `BabaykaMod-Forge-1.20.1`.
+
+Подробная инструкция для Windows: [`GITHUB_BUILD_TUTORIAL_RU.md`](GITHUB_BUILD_TUTORIAL_RU.md).
