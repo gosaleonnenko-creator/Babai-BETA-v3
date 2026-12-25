@@ -1,0 +1,8 @@
+{
+  "ambient": { "sounds": [{ "name": "babayka:ambient", "stream": true }], "subtitle": "subtitle.babayka.ambient" },
+  "whisper": { "sounds": ["babayka:whisper"], "subtitle": "subtitle.babayka.whisper" },
+  "rustle": { "sounds": ["babayka:rustle"], "subtitle": "subtitle.babayka.rustle" },
+  "chase_scream": { "sounds": [{ "name": "babayka:chase_scream", "volume": 1.0 }], "subtitle": "subtitle.babayka.chase_scream" },
+  "ui_hover": { "sounds": ["babayka:ui_hover"] },
+  "ui_click": { "sounds": ["babayka:ui_click"] }
+}
